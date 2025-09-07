@@ -1,0 +1,133 @@
+<html>
+  <head>
+    <title>Password Generator App</title>
+    <style>
+      body {
+        font-family: Cambria, serif;
+        background: linear-gradient(135deg, #fdfcfb, #e2d1c3);
+        text-align: center;
+        margin: 0;
+        padding: 0;
+      }
+
+      h1 {
+        margin: 30px 0;
+        font-size: 45px;
+        color: #333;
+      }
+
+      .fc {
+        border: none;
+        width: 60%;
+        max-width: 600px;
+        margin: auto;
+        border-radius: 20px;
+        background: #fff;
+        padding: 30px;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      label {
+        font-size: 28px;
+        color: #444;
+      }
+
+      input[type="number"] {
+        font-size: 24px;
+        padding: 8px;
+        margin: 15px 0;
+        border-radius: 10px;
+        border: 1px solid #bbb;
+        outline: none;
+        text-align: center;
+        width: 60%;
+      }
+
+      input[type="checkbox"] {
+        transform: scale(1.5);
+        margin: 10px;
+      }
+
+      input[type="submit"] {
+        font-size: 28px;
+        padding: 10px 25px;
+        margin-top: 20px;
+        border: none;
+        border-radius: 12px;
+        background: #4caf50;
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      input[type="submit"]:hover {
+        background: #388e3c;
+      }
+
+      #msg {
+        margin-top: 25px;
+        font-size: 32px;
+        color: #222;
+        font-weight: bold;
+      }
+    </style>
+
+    <script>
+      function show(event) {
+        event.preventDefault();
+
+        let len = document.getElementById("len");
+        let uc = document.getElementById("uc");
+        let di = document.getElementById("di");
+        let sp = document.getElementById("sp");
+        let msg = document.getElementById("msg");
+
+        if (len.value === "") {
+          alert("Length cannot be empty");
+          msg.innerHTML = "";
+          len.focus();
+          return;
+        }
+
+        let text = "abcdefghijklmnopqrstuvwxyz";
+        if (uc.checked) text += text.toUpperCase();
+        if (di.checked) text += "0123456789";
+        if (sp.checked) text += "!@#$%^&*()<>?{}[]";
+
+        let le = parseInt(len.value);
+        let pw = "";
+
+        for (let i = 1; i <= le; i++) {
+          let r = parseInt(Math.random() * text.length);
+          pw += text[r];
+        }
+
+        msg.innerHTML = pw;
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Password Generator App</h1>
+    <div class="fc">
+      <form onsubmit="show(event)">
+        <label>Password Length</label>
+        <br />
+        <input
+          type="number"
+          id="len"
+          placeholder="Enter Password Length"
+        />
+        <br /><br />
+        <label>Select All You Want</label>
+        <br />
+        <input type="checkbox" id="uc" /> UpperCase
+        <input type="checkbox" id="di" /> Digits
+        <input type="checkbox" id="sp" /> Special
+        <br /><br />
+        <input type="submit" value="Generate Password" />
+      </form>
+    </div>
+    <br />
+    <h2 id="msg"></h2>
+  </body>
+</html>
